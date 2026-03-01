@@ -82,7 +82,7 @@ function calculatePoolSlotAvailability(
     const now = new Date();
 
     // Past slots can't be reserved
-    if (isBefore(slotEnd, now)) {
+    if (isAfter(now, slotEnd)) {
         return false;
     }
 
@@ -91,8 +91,17 @@ function calculatePoolSlotAvailability(
         return false;
     }
 
-    // Case A: Available slot — can reserve if <= 90 min before start
+    // Case A: Rule for current or upcoming slot
+    // If the slot hasn't ended and isn't occupied, we check the 90-min rule
+    // for future slots, OR we allow it if it's the CURRENT slot.
     const minutesUntilStart = differenceInMinutes(slotStart, now);
+
+    // If it's the current slot (now is between start and end)
+    if (isAfter(now, slotStart) && isBefore(now, slotEnd)) {
+        return true;
+    }
+
+    // If it's a future slot, apply the 90-minute anticipation rule
     if (minutesUntilStart <= ANTICIPATION_MINUTES && minutesUntilStart >= 0) {
         return true;
     }

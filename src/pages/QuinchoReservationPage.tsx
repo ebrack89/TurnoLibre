@@ -34,7 +34,7 @@ import { showToast } from '../components/ui/Toast';
 import './QuinchoReservationPage.css';
 
 export const QuinchoReservationPage: React.FC = () => {
-    const { user } = useAuthStore();
+    const { user, updateProfile } = useAuthStore();
     const { reservations, createReservation, isLoading } = useReservationStore();
     const isAdmin = user?.role === 'admin';
 
@@ -47,6 +47,7 @@ export const QuinchoReservationPage: React.FC = () => {
         fullName: user?.fullName || '',
         floor: String(user?.floor || ''),
         apartment: user?.apartment || '',
+        whatsapp: user?.whatsapp || '',
     });
 
     const quinchoReservations = reservations.filter((r) => r.spaceType === 'quincho');
@@ -73,12 +74,23 @@ export const QuinchoReservationPage: React.FC = () => {
             fullName: user?.fullName || '',
             floor: String(user?.floor || ''),
             apartment: user?.apartment || '',
+            whatsapp: user?.whatsapp || '',
         });
         setShowModal(true);
     };
 
     const handleConfirmReservation = async () => {
         if (!selectedSlotData) return;
+
+        if (!checkinForm.whatsapp) {
+            showToast('error', 'El número de WhatsApp es obligatorio para recibir el recordatorio.');
+            return;
+        }
+
+        // Update profile if WhatsApp changed or was empty
+        if (user && checkinForm.whatsapp !== user.whatsapp) {
+            await updateProfile({ whatsapp: checkinForm.whatsapp });
+        }
 
         await createReservation({
             spaceType: 'quincho',
@@ -110,6 +122,8 @@ export const QuinchoReservationPage: React.FC = () => {
             </div>
 
             <div className="quincho-page__content">
+                {/* Calendar */}
+
                 {/* Calendar */}
                 <Card padding="md" className="quincho-page__calendar animate-slide-up" style={{ animationDelay: '100ms' }}>
                     <div className="quincho-page__cal-header">
@@ -253,6 +267,14 @@ export const QuinchoReservationPage: React.FC = () => {
                                     onChange={(e) => setCheckinForm((p) => ({ ...p, apartment: e.target.value }))}
                                 />
                             </div>
+                            <Input
+                                label="WhatsApp (Obligatorio)"
+                                placeholder="381XXXXXXX o +549XXXXXXXX"
+                                value={checkinForm.whatsapp}
+                                onChange={(e) => setCheckinForm((p) => ({ ...p, whatsapp: e.target.value }))}
+                                disabled={isLoading}
+                                helperText="Podés ponerlo con o sin el +549. Lo usaremos para el recordatorio."
+                            />
                         </div>
 
                         <Button fullWidth isLoading={isLoading} onClick={handleConfirmReservation} size="lg">
