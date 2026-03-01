@@ -1,0 +1,65 @@
+/* Modal styles */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--surface-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal-backdrop);
+    padding: var(--space-4);
+    animation: fadeIn var(--transition-fast) ease;
+}
+
+.modal {
+    background: var(--surface-card);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: var(--z-modal);
+}
+
+.modal--sm {
+    width: min(400px, 100%);
+}
+
+.modal--md {
+    width: min(540px, 100%);
+}
+
+.modal--lg {
+    width: min(720px, 100%);
+}
+
+.modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6) var(--space-6) var(--space-4);
+}
+
+.modal__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.modal__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.modal__close:hover {
+    background: var(--color-neutral-100);
+    color: var(--text-primary);
+}
+
+.modal__body {
+    padding: 0 var(--space-6) var(--space-6);
+}

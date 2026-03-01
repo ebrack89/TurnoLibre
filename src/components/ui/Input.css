@@ -1,0 +1,94 @@
+/* Input styles */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.input-group__label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+}
+
+.input-group__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group__input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    background: var(--color-neutral-0);
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.input-group__input:focus {
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+.input-group__input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.input-group--error .input-group__input {
+    border-color: var(--color-danger);
+}
+
+.input-group--error .input-group__input:focus {
+    box-shadow: 0 0 0 3px var(--color-danger-light);
+}
+
+.input-group__error {
+    font-size: var(--font-size-sm);
+    color: var(--color-danger);
+}
+
+.input-group__helper {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+}
+
+.input-group__input--password {
+    padding-right: var(--space-12);
+}
+
+.input-group__toggle-password {
+    position: absolute;
+    right: var(--space-3);
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.input-group__toggle-password:hover {
+    color: var(--text-primary);
+    background-color: var(--color-neutral-100);
+}
+
+.input-group__toggle-password:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+}
+
+.input-group__select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6456' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-4) center;
+    padding-right: var(--space-10);
+}

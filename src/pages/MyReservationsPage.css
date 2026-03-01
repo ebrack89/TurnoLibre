@@ -1,0 +1,110 @@
+/* My Reservations Page styles */
+.my-res-page {
+    max-width: var(--max-content-width);
+}
+
+.my-res-page__header {
+    margin-bottom: var(--space-6);
+}
+
+.my-res-page__title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: -0.03em;
+}
+
+.my-res-page__subtitle {
+    color: var(--text-secondary);
+    margin-top: var(--space-1);
+}
+
+/* Tabs */
+.my-res-page__tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-neutral-200);
+    padding-bottom: var(--space-1);
+    overflow-x: auto;
+}
+
+.my-res-page__tab {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.my-res-page__tab:hover {
+    color: var(--text-primary);
+}
+
+.my-res-page__tab--active {
+    color: var(--color-primary-600);
+    border-bottom-color: var(--color-primary-500);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* List */
+.my-res-page__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.my-res-page__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--text-tertiary);
+    text-align: center;
+}
+
+.my-res-page__empty-icon {
+    font-size: 48px;
+}
+
+/* Items */
+.my-res-page__item-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.my-res-page__item-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.my-res-page__item-info {
+    flex: 1;
+}
+
+.my-res-page__item-space {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-base);
+}
+
+.my-res-page__item-date {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+.my-res-page__item-time {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.my-res-page__item-actions {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-neutral-150);
+}
