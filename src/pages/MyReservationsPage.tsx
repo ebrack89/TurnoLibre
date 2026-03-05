@@ -33,9 +33,16 @@ export const MyReservationsPage: React.FC = () => {
     const { reservations, cancelReservation } = useReservationStore();
     const [activeTab, setActiveTab] = useState<ReservationStatus | 'all'>('all');
 
+    const now = new Date();
+
     const userReservations = reservations
         .filter((r) => r.userId === user?.id)
-        .filter((r) => activeTab === 'all' || r.status === activeTab)
+        .filter((r) => {
+            if (activeTab === 'all') return true;
+            if (activeTab === 'active') return r.status === 'active' && new Date(r.endTime) >= now;
+            if (activeTab === 'completed') return r.status === 'completed' || (r.status === 'active' && new Date(r.endTime) < now);
+            return r.status === activeTab;
+        })
         .sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime());
 
     const handleCancel = async (id: string) => {
@@ -90,12 +97,15 @@ export const MyReservationsPage: React.FC = () => {
                                             {format(new Date(r.startTime), 'HH:mm')} — {format(new Date(r.endTime), 'HH:mm')}
                                         </p>
                                     </div>
-                                    <Badge variant={statusInfo.variant}>
-                                        {r.status === 'active' ? (r.checkinAt ? 'Ocupado' : 'Disponible') : statusInfo.label}
+                                    <Badge variant={r.status === 'active' && new Date(r.endTime) < now ? 'default' : statusInfo.variant}>
+                                        {r.status === 'active'
+                                            ? (new Date(r.endTime) < now ? 'Completada' : (r.checkinAt ? 'Ocupado' : 'Disponible'))
+                                            : statusInfo.label}
                                     </Badge>
                                 </div>
 
-                                {r.status === 'active' && (
+                                {/* Only allow cancellation if active AND hasn't passed yet */}
+                                {r.status === 'active' && new Date(r.endTime) >= now && (
                                     <div className="my-res-page__item-actions">
                                         <Button size="sm" variant="danger" onClick={() => handleCancel(r.id)}>
                                             Cancelar

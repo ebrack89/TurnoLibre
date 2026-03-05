@@ -7,6 +7,8 @@ export type UserRole = 'resident' | 'admin';
 export type SpaceType = 'pool' | 'quincho';
 export type ReservationStatus = 'active' | 'completed' | 'cancelled';
 
+export type EditRequestStatus = 'none' | 'pending' | 'granted';
+
 export interface Profile {
     id: string;
     fullName: string;
@@ -15,6 +17,7 @@ export interface Profile {
     email: string;
     role: UserRole;
     whatsapp?: string;
+    editStatus: EditRequestStatus;
     createdAt: string;
 }
 

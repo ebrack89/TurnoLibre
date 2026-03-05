@@ -17,6 +17,7 @@ export const MOCK_USERS: Profile[] = [
         apartment: 'PB',
         email: 'laspiedras297@gmail.com',
         role: 'admin',
+        editStatus: 'none',
         createdAt: '2025-11-01T08:00:00Z',
     },
 ];

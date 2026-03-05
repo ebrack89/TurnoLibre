@@ -54,13 +54,22 @@ export function generateMonthlyReport(
     cancelled: 'Cancelada',
   };
 
+  const now = new Date();
+
+  const getRowStatus = (r: Reservation) => {
+    if (r.status === 'active' && new Date(r.endTime) < now) {
+      return statusLabels['completed'];
+    }
+    return statusLabels[r.status] || r.status;
+  };
+
   const rows: ReportRow[] = monthReservations.map((r) => ({
     residentName: r.userName || '—',
     unit: r.userFloor != null ? `Piso ${r.userFloor} - Depto ${r.userApartment}` : '—',
     spaceType: r.spaceType === 'pool' ? 'Piscina' : 'Quincho',
     date: format(new Date(r.startTime), "EEEE d 'de' MMMM", { locale: es }),
     schedule: `${format(new Date(r.startTime), 'HH:mm')} — ${format(new Date(r.endTime), 'HH:mm')}`,
-    status: statusLabels[r.status] || r.status,
+    status: getRowStatus(r),
   }));
 
   return {

@@ -15,6 +15,8 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Select } from '../components/ui/Input';
 import { showToast } from '../components/ui/Toast';
+import { supabase } from '../lib/supabaseClient';
+import { Profile } from '../lib/database.types';
 import './AdminPage.css';
 
 const STATUS_BADGE: Record<ReservationStatus, { variant: 'success' | 'default' | 'danger'; label: string }> = {
@@ -29,11 +31,54 @@ export const AdminPage: React.FC = () => {
     const [filterStatus, setFilterStatus] = useState<ReservationStatus | 'all'>('all');
     const [activeSection, setActiveSection] = useState<'reservations' | 'users' | 'reports'>('reservations');
 
-    /* Report state */
     const now = new Date();
     const [reportMonth, setReportMonth] = useState(now.getMonth());
     const [reportYear, setReportYear] = useState(now.getFullYear());
     const [reportSpace, setReportSpace] = useState<'all' | 'pool' | 'quincho'>('all');
+
+    const [users, setUsers] = useState<Profile[]>([]);
+    const [loadingUsers, setLoadingUsers] = useState(false);
+
+    // Load users on mount and periodically or when section changes
+    React.useEffect(() => {
+        fetchUsers();
+    }, [activeSection]);
+
+    const pendingRequests = useMemo(() => users.filter(u => u.editStatus === 'pending'), [users]);
+
+    const fetchUsers = async () => {
+        setLoadingUsers(true);
+        try {
+            const { data, error } = await supabase.from('profiles').select('*').order('created_at', { ascending: false });
+            if (error) throw error;
+            setUsers(data.map((u) => ({
+                id: u.id,
+                email: u.email || '', // Fallback if missing
+                fullName: u.full_name,
+                floor: u.floor,
+                apartment: u.apartment,
+                role: u.role,
+                editStatus: u.edit_status,
+                createdAt: u.created_at || new Date().toISOString()
+            })));
+        } catch (error) {
+            console.error(error);
+            showToast('error', 'Error cargando usuarios');
+        } finally {
+            setLoadingUsers(false);
+        }
+    };
+
+    const handleEditPermission = async (userId: string, status: 'granted' | 'none') => {
+        try {
+            const { error } = await supabase.from('profiles').update({ edit_status: status }).eq('id', userId);
+            if (error) throw error;
+            showToast('success', status === 'granted' ? 'Permiso de edición otorgado' : 'Permiso denegado/reseteado');
+            fetchUsers(); // Refresh list
+        } catch (error) {
+            showToast('error', 'Error actualizando permiso');
+        }
+    };
 
     const filteredReservations = reservations
         .filter((r) => filterSpace === 'all' || r.spaceType === filterSpace)
@@ -71,6 +116,41 @@ export const AdminPage: React.FC = () => {
                 <h1 className="admin-page__title">⚙️ Administración</h1>
                 <p className="admin-page__subtitle">Panel de gestión del edificio</p>
             </div>
+
+            {/* Pending Requests Notification (Persistent) */}
+            {pendingRequests.length > 0 && (
+                <Card padding="md" variant="warm" className="admin-page__pending-section animate-slide-up" style={{ animationDelay: '120ms', marginBottom: '2rem', border: '2px solid var(--color-warning-400)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: '1rem' }}>
+                        <span style={{ fontSize: '1.5rem' }}>⚠️</span>
+                        <h2 style={{ fontSize: 'var(--font-size-lg)', fontWeight: 'bold', margin: 0 }}>Peticiones de Cambio de Datos ({pendingRequests.length})</h2>
+                    </div>
+                    <div className="admin-page__table-wrapper">
+                        <table className="admin-page__table">
+                            <thead>
+                                <tr>
+                                    <th>Residente</th>
+                                    <th>Piso/Depto</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {pendingRequests.map((u) => (
+                                    <tr key={u.id}>
+                                        <td className="admin-page__user-name">{u.fullName}</td>
+                                        <td>{u.floor}-{u.apartment}</td>
+                                        <td>
+                                            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                                <Button size="sm" variant="primary" onClick={() => handleEditPermission(u.id, 'granted')}>Aprobar</Button>
+                                                <Button size="sm" variant="danger" onClick={() => handleEditPermission(u.id, 'none')}>Rechazar</Button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </Card>
+            )}
 
             {/* Section tabs */}
             <div className="admin-page__section-tabs animate-slide-up" style={{ animationDelay: '100ms' }}>
@@ -156,12 +236,14 @@ export const AdminPage: React.FC = () => {
                                                 <td>{format(new Date(r.startTime), 'd MMM yyyy', { locale: es })}</td>
                                                 <td>{format(new Date(r.startTime), 'HH:mm')} - {format(new Date(r.endTime), 'HH:mm')}</td>
                                                 <td>
-                                                    <Badge variant={statusInfo.variant} size="sm">
-                                                        {r.status === 'active' ? (r.checkinAt ? 'Ocupado' : 'Disponible') : statusInfo.label}
+                                                    <Badge variant={r.status === 'active' && new Date(r.endTime) < new Date() ? 'default' : statusInfo.variant} size="sm">
+                                                        {r.status === 'active'
+                                                            ? (new Date(r.endTime) < new Date() ? 'Completada' : (r.checkinAt ? 'Ocupado' : 'Disponible'))
+                                                            : statusInfo.label}
                                                     </Badge>
                                                 </td>
                                                 <td>
-                                                    {r.status === 'active' && (
+                                                    {r.status === 'active' && new Date(r.endTime) >= new Date() && (
                                                         <Button size="sm" variant="danger" onClick={() => handleCancel(r.id)}>
                                                             Cancelar
                                                         </Button>
@@ -184,32 +266,46 @@ export const AdminPage: React.FC = () => {
             {activeSection === 'users' && (
                 <Card padding="sm" className="admin-page__table-card animate-slide-up" style={{ animationDelay: '150ms' }}>
                     <div className="admin-page__table-wrapper">
-                        <table className="admin-page__table">
-                            <thead>
-                                <tr>
-                                    <th>Nombre</th>
-                                    <th>Email</th>
-                                    <th>Piso/Depto</th>
-                                    <th>Rol</th>
-                                    <th>Fecha registro</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {MOCK_USERS.map((u) => (
-                                    <tr key={u.id}>
-                                        <td className="admin-page__user-name">{u.fullName}</td>
-                                        <td>{u.email}</td>
-                                        <td>{u.floor}-{u.apartment}</td>
-                                        <td>
-                                            <Badge variant={u.role === 'admin' ? 'primary' : 'default'} size="sm">
-                                                {u.role === 'admin' ? 'Admin' : 'Residente'}
-                                            </Badge>
-                                        </td>
-                                        <td>{format(new Date(u.createdAt), 'd MMM yyyy', { locale: es })}</td>
+                        {loadingUsers ? <p style={{ padding: '1rem', textAlign: 'center' }}>Cargando usuarios reales...</p> : (
+                            <table className="admin-page__table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Piso/Depto</th>
+                                        <th>Rol</th>
+                                        <th>Permiso Edición Perfil</th>
+                                        <th>Acciones</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {users.map((u) => (
+                                        <tr key={u.id}>
+                                            <td className="admin-page__user-name">{u.fullName}</td>
+                                            <td>{u.floor}-{u.apartment}</td>
+                                            <td>
+                                                <Badge variant={u.role === 'admin' ? 'primary' : 'default'} size="sm">
+                                                    {u.role === 'admin' ? 'Admin' : 'Residente'}
+                                                </Badge>
+                                            </td>
+                                            <td>
+                                                {u.editStatus === 'pending' && <Badge variant="warning" size="sm">Solicita Permiso</Badge>}
+                                                {u.editStatus === 'granted' && <Badge variant="success" size="sm">Habilitado</Badge>}
+                                                {(!u.editStatus || u.editStatus === 'none') && <span style={{ color: '#aaa', fontSize: '0.8rem' }}>Bloqueado</span>}
+                                            </td>
+                                            <td>
+                                                {u.editStatus === 'pending' && (
+                                                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                                        <Button size="sm" variant="primary" onClick={() => handleEditPermission(u.id, 'granted')}>Aprobar</Button>
+                                                        <Button size="sm" variant="danger" onClick={() => handleEditPermission(u.id, 'none')}>Rechazar</Button>
+                                                    </div>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                    {users.length === 0 && <tr><td colSpan={5} style={{ textAlign: 'center', padding: '1rem' }}>No hay usuarios</td></tr>}
+                                </tbody>
+                            </table>
+                        )}
                     </div>
                 </Card>
             )}

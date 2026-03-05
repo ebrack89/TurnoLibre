@@ -80,6 +80,10 @@ export const RegisterPage: React.FC = () => {
                     <p className="login-page__subtitle" style={{ marginTop: '1rem' }}>Crear Cuenta Nueva</p>
                 </div>
 
+                <div style={{ backgroundColor: '#fff3cd', color: '#856404', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', border: '1px solid #ffeeba', fontSize: '0.875rem' }}>
+                    <strong>⚠️ Atención:</strong> Ingresa tus datos correctamente y verifícalos antes de crear tu cuenta. Una vez guardados, no podrás volver a cambiarlos excepto si pides permiso al administrador del edificio.
+                </div>
+
                 <form onSubmit={handleSubmit} className="login-page__form">
                     <Input
                         label="Nombre completo" value={form.fullName}

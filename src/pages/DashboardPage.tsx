@@ -21,11 +21,13 @@ export const DashboardPage: React.FC = () => {
     const isAdmin = user?.role === 'admin';
 
     const visibleReservations = isAdmin ? reservations : reservations.filter((r) => r.userId === user?.id);
-    const activeReservations = visibleReservations.filter((r) => r.status === 'active');
+    const now = new Date();
+
+    // Solo mostramos como activas aquellas reservas 'active' cuya fecha/hora de fin AÚN NO PASÓ.
+    const activeReservations = visibleReservations.filter((r) => r.status === 'active' && new Date(r.endTime) >= now);
     const poolReservations = activeReservations.filter((r) => r.spaceType === 'pool');
     const quinchoReservations = activeReservations.filter((r) => r.spaceType === 'quincho');
 
-    const now = new Date();
     const today = startOfDay(now);
 
     // Generate mini calendar (next 28 days / 4 weeks)

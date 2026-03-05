@@ -18,6 +18,7 @@ interface AuthState {
     changePassword: (email: string, newPassword: string) => Promise<void>;
     logout: () => Promise<void>;
     updateProfile: (data: Partial<Profile>) => Promise<void>;
+    requestProfileEdit: () => Promise<void>;
     clearError: () => void;
     checkSession: () => Promise<void>;
 }
@@ -58,6 +59,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                     floor: profileData?.floor || '',
                     apartment: profileData?.apartment || '',
                     role: (profileData?.role as any) || 'resident',
+                    editStatus: (profileData?.edit_status as any) || 'none',
                     createdAt: data.user.created_at,
                 };
 
@@ -91,7 +93,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                             full_name: data.fullName,
                             floor: data.floor,
                             apartment: data.apartment,
+                            email: data.email,
                             role: 'resident', // Default role
+                            edit_status: 'none'
                         }
                     ]);
 
@@ -107,6 +111,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                     floor: data.floor,
                     apartment: data.apartment,
                     role: 'resident',
+                    editStatus: 'none',
                     createdAt: authData.user.created_at,
                 };
 
@@ -150,6 +155,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                 full_name: data.fullName !== undefined ? data.fullName : currentUser.fullName,
                 floor: data.floor !== undefined ? data.floor : currentUser.floor,
                 apartment: data.apartment !== undefined ? data.apartment : currentUser.apartment,
+                // Automatically lock profile after a successful edit
+                edit_status: 'none',
                 ...(data.whatsapp !== undefined ? { whatsapp: data.whatsapp } : {}),
             };
 
@@ -161,11 +168,32 @@ export const useAuthStore = create<AuthState>((set, get) => ({
             if (error) throw error;
 
             set((state) => ({
-                user: state.user ? { ...state.user, ...data } : null,
+                user: state.user ? { ...state.user, ...data, editStatus: 'none' } : null,
             }));
         } catch (error) {
             console.error('Error updating profile:', error);
             // Optionally set error state here
+        }
+    },
+
+    requestProfileEdit: async () => {
+        const currentUser = get().user;
+        if (!currentUser) return;
+
+        try {
+            const { error } = await supabase
+                .from('profiles')
+                .update({ edit_status: 'pending' })
+                .eq('id', currentUser.id);
+
+            if (error) throw error;
+
+            set((state) => ({
+                user: state.user ? { ...state.user, editStatus: 'pending' } : null,
+            }));
+        } catch (error) {
+            console.error('Error requesting profile edit:', error);
+            throw error;
         }
     },
 
@@ -190,6 +218,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
                     floor: profileData?.floor || '',
                     apartment: profileData?.apartment || '',
                     role: (profileData?.role as any) || 'resident',
+                    editStatus: (profileData?.edit_status as any) || 'none',
                     createdAt: session.user.created_at,
                 };
 

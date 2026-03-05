@@ -1,0 +1,112 @@
+[
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 636,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "05a1b299-9da6-48c0-9d2d-1aca5d78bd28",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668154548000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_e704d1c5-0ce4-44d5-9e55-90d89f6c38b8_15",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/admin-notifications",
+    "execution_time_ms": 1738,
+    "function_id": "e704d1c5-0ce4-44d5-9e55-90d89f6c38b8",
+    "id": "b1d85dcf-9b88-4f55-8008-c0ad5970d7c2",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668153787000,
+    "version": "15"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 645,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "35bd9821-1907-4013-b98e-95b395e4ab97",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772667958322000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 500 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 1033,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "d6fd35e7-249c-48c3-b565-277e28c6d762",
+    "method": "POST",
+    "status_code": 500,
+    "timestamp": 1772667934201000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 500 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 435,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "e6f1e666-207a-4f7c-a904-6ebfdf836e5c",
+    "method": "POST",
+    "status_code": 500,
+    "timestamp": 1772667708545000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_e704d1c5-0ce4-44d5-9e55-90d89f6c38b8_15",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/admin-notifications",
+    "execution_time_ms": 1738,
+    "function_id": "e704d1c5-0ce4-44d5-9e55-90d89f6c38b8",
+    "id": "db8c3d5f-d3e4-41e7-a24b-b4bac2aa176e",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772667707942000,
+    "version": "15"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 500 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 3829,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "b7acf53e-d2cd-40ab-9d9a-6d035d26ef0d",
+    "method": "POST",
+    "status_code": 500,
+    "timestamp": 1772667638107000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_e704d1c5-0ce4-44d5-9e55-90d89f6c38b8_15",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/admin-notifications",
+    "execution_time_ms": 1227,
+    "function_id": "e704d1c5-0ce4-44d5-9e55-90d89f6c38b8",
+    "id": "191141e7-99d8-44ed-bc82-ba6d111d2dc7",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772666733490000,
+    "version": "15"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_e704d1c5-0ce4-44d5-9e55-90d89f6c38b8_15",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/admin-notifications",
+    "execution_time_ms": 1695,
+    "function_id": "e704d1c5-0ce4-44d5-9e55-90d89f6c38b8",
+    "id": "cf07fdc8-4269-4fd6-bcce-912119164274",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772666702161000,
+    "version": "15"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_11b6ab8b-b0b5-4dfc-944f-034371ef0ffa_11",
+    "event_message": "POST | 500 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/whatsapp-reminder",
+    "execution_time_ms": 1904,
+    "function_id": "11b6ab8b-b0b5-4dfc-944f-034371ef0ffa",
+    "id": "a7de6069-1a72-4514-9697-691dd8857843",
+    "method": "POST",
+    "status_code": 500,
+    "timestamp": 1772665202415000,
+    "version": "11"
+  }
+]

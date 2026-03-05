@@ -1,0 +1,112 @@
+[
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_2",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 862,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "0ad97183-609d-45d1-b47a-49040b2b2890",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668545853000,
+    "version": "2"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_2",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 904,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "39e43e8f-ebb8-4776-8909-2d3187de4c9e",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668533006000,
+    "version": "2"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_2",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 773,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "f0268e39-f157-48e4-8c1c-f5ef337018a8",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668523969000,
+    "version": "2"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_2",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 2612,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "7690d5cd-3f5e-42cf-932f-98465d7e7317",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668464402000,
+    "version": "2"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 636,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "05a1b299-9da6-48c0-9d2d-1aca5d78bd28",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668154548000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_e704d1c5-0ce4-44d5-9e55-90d89f6c38b8_15",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/admin-notifications",
+    "execution_time_ms": 1738,
+    "function_id": "e704d1c5-0ce4-44d5-9e55-90d89f6c38b8",
+    "id": "b1d85dcf-9b88-4f55-8008-c0ad5970d7c2",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772668153787000,
+    "version": "15"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 645,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "35bd9821-1907-4013-b98e-95b395e4ab97",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772667958322000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 500 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 1033,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "d6fd35e7-249c-48c3-b565-277e28c6d762",
+    "method": "POST",
+    "status_code": 500,
+    "timestamp": 1772667934201000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_0bb62e8b-4db7-444a-9200-e4252106d06d_1",
+    "event_message": "POST | 500 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/email-reminder",
+    "execution_time_ms": 435,
+    "function_id": "0bb62e8b-4db7-444a-9200-e4252106d06d",
+    "id": "e6f1e666-207a-4f7c-a904-6ebfdf836e5c",
+    "method": "POST",
+    "status_code": 500,
+    "timestamp": 1772667708545000,
+    "version": "1"
+  },
+  {
+    "deployment_id": "mnyyrxrvyjasdcisogvq_e704d1c5-0ce4-44d5-9e55-90d89f6c38b8_15",
+    "event_message": "POST | 200 | https://mnyyrxrvyjasdcisogvq.supabase.co/functions/v1/admin-notifications",
+    "execution_time_ms": 1738,
+    "function_id": "e704d1c5-0ce4-44d5-9e55-90d89f6c38b8",
+    "id": "db8c3d5f-d3e4-41e7-a24b-b4bac2aa176e",
+    "method": "POST",
+    "status_code": 200,
+    "timestamp": 1772667707942000,
+    "version": "15"
+  }
+]
